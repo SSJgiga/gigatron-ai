@@ -155,7 +155,7 @@ client = Groq(api_key=st.secrets["GROQ_API_KEY"])
 current_messages = st.session_state.chat_sessions[st.session_state.current_session]
 
 for message in current_messages:
-    avatar_icon = "gigatron.png/gigatron.png" if message["role"] == "assistant" else "👤"
+    avatar_icon = "gigatron.png" if message["role"] == "assistant" else "👤"
     with st.chat_message(message["role"], avatar=avatar_icon):
         st.markdown(message["content"])
 
