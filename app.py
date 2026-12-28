@@ -109,7 +109,15 @@ with st.sidebar:
         
         st.markdown("---")
         st.info("System Locked: Please log in to access chat modes.")
-        st.stop()
+        st.stop() 
+        if not st.user.is_logged_in:
+    st.title("Gigatron")
+    st.button("Log in with Google", on_click=st.login)
+    st.stop()
+
+with st.sidebar:
+    st.caption(f"Signed in as {st.user.email}")
+    st.button("Log out", on_click=st.logout)
     
     # --- UNLOCKED CONTROL PANEL FEATURES ---
     st.write(f"User: **{st.session_state.current_user}**")
