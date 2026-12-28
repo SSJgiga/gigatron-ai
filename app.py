@@ -1,5 +1,5 @@
 import streamlit as st
-from openai import OpenAI
+from groq import Groq
 
 # 1. Page Configuration
 st.set_page_config(page_title="Gigatron AI", page_icon="Screenshots/gigatron.png", layout="wide")
