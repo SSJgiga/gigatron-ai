@@ -1,6 +1,59 @@
 import streamlit as st
 from groq import Groq
 
+import streamlit as st
+import base64
+
+def get_base64_image(image_path: str) -> str:
+    with open(image_path, "rb") as f:
+        return base64.b64encode(f.read()).decode()
+
+if "logo_intro_played" not in st.session_state:
+    st.session_state.logo_intro_played = False
+    img_b64 = get_base64_image("gigatron.png")
+
+if not st.session_state.logo_intro_played:
+    st.markdown(
+        f"""
+        <style>
+        @keyframes gigatronCenterToSidebar {{
+          0% {{
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1.35);
+            opacity: 0;
+          }}
+          20% {{
+            opacity: 1;
+          }}
+          100% {{
+            top: 24px;
+            left: 24px;
+            transform: translate(0, 0) scale(1);
+            opacity: 1;
+          }}
+        }}
+
+        .gigatron-flying-logo {{
+          position: fixed;
+          z-index: 999999;
+          width: 96px;
+          height: 96px;
+          border-radius: 16px;
+          object-fit: cover;
+          pointer-events: none;
+          animation: gigatronCenterToSidebar 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }}
+        </style>
+        <img class="gigatron-flying-logo" src="data:image/png;base64,{img_b64}" alt="Gigatron Logo" />
+        """,
+        unsafe_allow_html=True,
+    )
+    st.session_state.logo_intro_played = True
+
+with st.sidebar:
+    st.image("gigatron.png", width=96)
+
 # 1. Page Configuration
 st.set_page_config(page_title="Gigatron AI", page_icon="Screenshots/gigatron.png", layout="wide")
 
